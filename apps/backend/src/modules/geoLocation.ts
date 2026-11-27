@@ -1,6 +1,6 @@
 import geoip from "geoip-lite";
 import { findCountriesWithFacilities } from "./facility/facility.repository.ts";
-import { geoCountryResponseSchema, geoResponseSchema } from "@slotbook/shared";
+import { countryCodeSchema, geoCountryResponseSchema, geoResponseSchema } from "@slotbook/shared";
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 
 export const geoRoutes: FastifyPluginAsyncZod = async (fastify) => {
@@ -9,6 +9,7 @@ export const geoRoutes: FastifyPluginAsyncZod = async (fastify) => {
     const ip = (forwarded ?? request.ip).trim().replace("::ffff:", "");
     const country = geoip.lookup(ip)?.country;
     return { country: countryCodeSchema.safeParse(country).success ? country! : null };
+
   });
 
   fastify.get(
