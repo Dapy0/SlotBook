@@ -11,9 +11,19 @@ function drizzlePlugin(fastify: FastifyInstance, _options: object, done: (err?: 
   if (!fastify.drizzle) {
     const connectionString = process.env.DATABASE_URL!;
     const pool = new Pool({
-      connectionString: process.env.DATABASE_URL!,
+      connectionString,
       ssl: sslFromUrl(connectionString),
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 10_000,
+      keepAlive: true,
     });
+    pool.on("error", (err) => {
+      fastify.log.error(
+        { err: { message: err.message, code: (err as { code?: string }).code } },
+        "Idle pg client error",
+      );
+    });
+
     const db = drizzle({ client: pool, relations });
     fastify.decorate("drizzle", db);
     fastify.addHook("onClose", (fastify, done) => {

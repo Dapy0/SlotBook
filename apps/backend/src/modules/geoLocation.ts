@@ -7,7 +7,8 @@ export const geoRoutes: FastifyPluginAsyncZod = async (fastify) => {
   fastify.get("/geo", { schema: { response: { 200: geoResponseSchema } } }, async (request) => {
     const forwarded = request.headers["x-forwarded-for"]?.toString().split(",")[0];
     const ip = (forwarded ?? request.ip).trim().replace("::ffff:", "");
-    return { country: geoip.lookup(ip)?.country ?? null };
+    const country = geoip.lookup(ip)?.country;
+    return { country: countryCodeSchema.safeParse(country).success ? country! : null };
   });
 
   fastify.get(
