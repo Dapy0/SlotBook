@@ -3,7 +3,7 @@ import fp from "fastify-plugin";
 import { expireUnconfirmedBookings } from "../modules/booking/booking.repository";
 
 async function bookingExpiry(fastify: FastifyInstance) {
-  const INTERVAL_MS = 5 * 60_000;
+  const INTERVAL_MS = 60 * 60_000;
 
   const run = async () => {
     try {
@@ -16,7 +16,7 @@ async function bookingExpiry(fastify: FastifyInstance) {
     }
   };
   fastify.addHook("onReady", async () => {
-    await run();
+    void run();
   });
 
   const timer = setInterval(() => {
