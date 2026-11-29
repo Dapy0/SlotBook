@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { Pool } from "pg";
-import { sslFromUrl } from './sslConfig';
+import { sslFromUrl } from "./sslConfig";
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL!,
   ssl: sslFromUrl(process.env.DATABASE_URL!),

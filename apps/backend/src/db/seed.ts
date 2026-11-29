@@ -273,7 +273,6 @@ function buildStaffRows(facilityRows: ScheduleRow[], pattern: StaffPattern): Sch
   if (pattern === "none") return [];
   if (pattern === "full") return facilityRows.map((r) => ({ ...r }));
 
-
   const dayOff = Math.min(...facilityRows.map((r) => r.dayOfTheWeek));
   return facilityRows
     .filter((r) => r.dayOfTheWeek !== dayOff)
